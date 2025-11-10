@@ -123,15 +123,6 @@ const jobs = [
   },
 ];
 
-//PARTE 1:
-
-/* Parto dai requisiti: 
-1- INIZIALIZZO: un array risultato vuoto e un contatore impostato a zero.
-2- CONVERTO: .toLowerCase() Dato che la ricerca deve essere "case insensitive" 
-3- CICLO: per l'array 'jobs';
-4- CONDIZIONE: se 'title' e 'location' includono quello che sto cercando, se la condiione è 'true' aggiungo a result 'jobs' ed incremento il contatore.
-*/
-
 function cercaLavori(ricercaTitle, ricercaLocation) {
   let lowerTitle = ricercaTitle.toLowerCase();
   let lowerLocation = ricercaLocation.toLowerCase();
@@ -172,7 +163,19 @@ function mostraRisultati(data) {
   for (let i = 0; i < data.result.length; i++) {
     const job = data.result[i];
     const li = document.createElement("li");
-    li.innerHTML = `Titolo: ${job.title} Location: ${job.location}`;
+    li.innerHTML = `<hr>
+    <strong>Titolo:</strong> ${job.title}
+     <br>
+     <small>Location: ${job.location}</small>
+     <hr>`;
     contenitore.appendChild(li);
   }
 }
+
+window.onload = function () {
+  const bottoneCerca = document.getElementById("bottoneCerca");
+
+  if (bottoneCerca) {
+    bottoneCerca.addEventListener("click", gestisciRicerca);
+  }
+};
